@@ -1,0 +1,344 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil akademik pengguna yang terhubung ke Firebase Authentication UID tanpa menyimpan kredensial password.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Authentication UID pemilik profil."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Nama lengkap mahasiswa."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200,
+          "description": "Alamat email terverifikasi dari Firebase Auth."
+        },
+        "major": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Program studi mahasiswa."
+        },
+        "university": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "Nama perguruan tinggi."
+        },
+        "currentSemester": {
+          "type": "number",
+          "description": "Semester aktif saat ini (1-14)."
+        },
+        "targetGpa": {
+          "type": "number",
+          "description": "Target IPK kumulatif (0.00-4.00)."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "URL foto profil."
+        },
+        "reminderEnabled": {
+          "type": "boolean",
+          "description": "Status aktif pengingat notifikasi deadline."
+        },
+        "reminderLeadMinutes": {
+          "type": "number",
+          "description": "Jarak waktu pengingat sebelum deadline dalam menit."
+        },
+        "reminderH3": {
+          "type": "boolean",
+          "description": "Aktifkan pengingat otomatis H-3 sebelum deadline."
+        },
+        "reminderH1": {
+          "type": "boolean",
+          "description": "Aktifkan pengingat otomatis H-1 (24 jam) sebelum deadline."
+        },
+        "reminderDue": {
+          "type": "boolean",
+          "description": "Aktifkan pengingat saat waktu deadline tiba."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": ["uid", "fullName", "email", "major", "university", "currentSemester", "targetGpa", "createdAt", "updatedAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Tugas akademik mahasiswa dengan prioritas, status, lampiran, dan deadline.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "course": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "deadline": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 64
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["Low", "Medium", "High"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["To Do", "In Progress", "Completed"]
+        },
+        "attachments": {
+          "type": "array",
+          "description": "Daftar lampiran tautan atau berkas referensi tugas (maksimal 10)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": ["id", "userId", "title", "description", "course", "deadline", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "Agenda jadwal kuliah, deadline, atau kegiatan akademik.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "enum": ["class", "deadline", "event"]
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 20
+        },
+        "startTime": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "endTime": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": ["id", "userId", "title", "category", "date", "startTime", "endTime", "location", "notes", "createdAt"]
+    },
+    "Semester": {
+      "title": "Semester",
+      "description": "Data semester akademik dan daftar mata kuliah (maksimal 40 mata kuliah per semester).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "order": {
+          "type": "number"
+        },
+        "courses": {
+          "type": "array",
+          "description": "Daftar nilai mata kuliah pada semester terkait."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": ["id", "userId", "name", "order", "courses", "createdAt", "updatedAt"]
+    },
+    "NoteItem": {
+      "title": "NoteItem",
+      "description": "Catatan kuliah terkategori milik mahasiswa dengan fitur pin.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "isPinned": {
+          "type": "boolean",
+          "description": "Menandai catatan yang disematkan di urutan teratas."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": ["id", "userId", "title", "content", "category", "createdAt", "updatedAt"]
+    },
+    "FocusStats": {
+      "title": "FocusStats",
+      "description": "Statistik akumulasi dan riwayat sesi Pomodoro Focus Mode pengguna.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "completedSessions": {
+          "type": "number"
+        },
+        "totalFocusMinutes": {
+          "type": "number"
+        },
+        "lastSessionDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "sessions": {
+          "type": "array",
+          "description": "Riwayat sesi fokus terbaru (maksimal 200 entri)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": ["userId", "completedSessions", "totalFocusMinutes", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil akademik pribadi milik pengguna terautentikasi."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "Daftar tugas kuliah milik pengguna."
+    },
+    "/users/{userId}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/CalendarEvent" },
+      "description": "Agenda jadwal kuliah dan kegiatan akademik milik pengguna."
+    },
+    "/users/{userId}/semesters/{semesterId}": {
+      "schema": { "$ref": "#/entities/Semester" },
+      "description": "Semester akademik dan nilai mata kuliah milik pengguna."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/NoteItem" },
+      "description": "Catatan digital kuliah milik pengguna."
+    },
+    "/users/{userId}/focusStats/{statId}": {
+      "schema": { "$ref": "#/entities/FocusStats" },
+      "description": "Statistik Focus Mode milik pengguna."
+    }
+  }
+}

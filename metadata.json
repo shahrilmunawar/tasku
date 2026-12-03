@@ -1,0 +1,6 @@
+{
+  "name": "TASKU — Your Campus Life, Organized.",
+  "description": "Platform produktivitas akademik all-in-one untuk mahasiswa: kelola tugas, jadwal kuliah, kalender akademik, kalkulator IPS/IPK, Pomodoro Focus Mode, dan catatan kuliah dalam satu tempat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

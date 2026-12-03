@@ -1,0 +1,472 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Official TASKU+ Brand Palette */
+  --color-violet-brand: #7054DF;
+  --color-lavender-brand: #A88AF7;
+  --color-coral-brand: #FF8277;
+  --color-teal-brand: #42BFA9;
+  --color-mint-brand: #42BFA9;
+  --color-amber-brand: #FFC75E;
+  --color-sky-brand: #64A5F6;
+  --color-lilac-brand: #F7F4FF;
+  --color-cloud-brand: #F8FAFC;
+  --color-ink-brand: #263248;
+
+  /* Compatibility brand aliases */
+  --color-mint-sage: #42BFA9;
+  --color-lavender: #A88AF7;
+  --color-butter-yellow: #FFC75E;
+  --color-soft-peach: #FF8277;
+  --color-sky-blue: #64A5F6;
+  --color-warm-cream: #F8FAFC;
+
+  /* Semantic Surface, Ink & Border Tokens (Light/Dark Reactive) */
+  --color-canvas: var(--tasku-canvas);
+  --color-surface: var(--tasku-surface);
+  --color-surface-elevated: var(--tasku-surface-elevated);
+  --color-surface-subtle: var(--tasku-surface-subtle);
+  --color-surface-hover: var(--tasku-surface-hover);
+  --color-line: var(--tasku-border);
+  --color-line-strong: var(--tasku-border-strong);
+  --color-ink: var(--tasku-ink);
+  --color-ink-inverse: var(--tasku-ink-inverse);
+  --color-muted: var(--tasku-muted);
+  --color-placeholder: var(--tasku-placeholder);
+  --color-overlay: var(--tasku-overlay);
+
+  /* Primary Interactive Accent (Violet Identity) */
+  --color-primary-bg: var(--tasku-primary-bg);
+  --color-primary-hover: var(--tasku-primary-hover);
+  --color-primary-ink: var(--tasku-primary-ink);
+
+  /* Primary Violet Semantic Tokens */
+  --color-violet-tint: var(--tasku-violet-tint);
+  --color-violet-border: var(--tasku-violet-border);
+  --color-violet-fg: var(--tasku-violet-fg);
+  --color-violet-dot: var(--tasku-violet-dot);
+
+  /* Coral Semantic Tokens */
+  --color-coral-tint: var(--tasku-coral-tint);
+  --color-coral-border: var(--tasku-coral-border);
+  --color-coral-fg: var(--tasku-coral-fg);
+  --color-coral-dot: var(--tasku-coral-dot);
+
+  /* Mint / Teal Semantic Tokens */
+  --color-teal-tint: var(--tasku-teal-tint);
+  --color-teal-border: var(--tasku-teal-border);
+  --color-teal-fg: var(--tasku-teal-fg);
+  --color-teal-dot: var(--tasku-teal-dot);
+
+  /* Amber Semantic Tokens */
+  --color-amber-tint: var(--tasku-amber-tint);
+  --color-amber-border: var(--tasku-amber-border);
+  --color-amber-fg: var(--tasku-amber-fg);
+  --color-amber-dot: var(--tasku-amber-dot);
+
+  /* Sky Blue Semantic Tokens */
+  --color-sky-tint: var(--tasku-sky-tint);
+  --color-sky-border: var(--tasku-sky-border);
+  --color-sky-fg: var(--tasku-sky-fg);
+  --color-sky-dot: var(--tasku-sky-dot);
+
+  /* Legacy Semantic Aliases mapped seamlessly to TASKU+ tokens */
+  --color-mint-tint: var(--tasku-teal-tint);
+  --color-mint-border: var(--tasku-teal-border);
+  --color-mint-fg: var(--tasku-teal-fg);
+  --color-mint-dot: var(--tasku-teal-dot);
+
+  --color-lavender-tint: var(--tasku-violet-tint);
+  --color-lavender-border: var(--tasku-violet-border);
+  --color-lavender-fg: var(--tasku-violet-fg);
+  --color-lavender-dot: var(--tasku-violet-dot);
+
+  --color-butter-tint: var(--tasku-amber-tint);
+  --color-butter-border: var(--tasku-amber-border);
+  --color-butter-fg: var(--tasku-amber-fg);
+  --color-butter-dot: var(--tasku-amber-dot);
+
+  --color-peach-tint: var(--tasku-coral-tint);
+  --color-peach-border: var(--tasku-coral-border);
+  --color-peach-fg: var(--tasku-coral-fg);
+  --color-peach-dot: var(--tasku-coral-dot);
+
+  /* Semantic Danger / Alert Tokens */
+  --color-danger-tint: var(--tasku-danger-tint);
+  --color-danger-border: var(--tasku-danger-border);
+  --color-danger-fg: var(--tasku-danger-fg);
+  --color-danger-solid: var(--tasku-danger-solid);
+  --color-danger-solid-hover: var(--tasku-danger-solid-hover);
+  --color-danger-dot: var(--tasku-danger-dot);
+
+  /* Dedicated Dark Surface Tokens (for Focus full-screen mode & brand contrast) */
+  --color-dark-bg: #111624;
+  --color-dark-surface: #192033;
+  --color-dark-elevated: #222B43;
+  --color-dark-text: #F4F6FB;
+}
+
+:root {
+  --tasku-canvas: #F8FAFC;
+  --tasku-surface: #FFFFFF;
+  --tasku-surface-elevated: #FFFFFF;
+  --tasku-surface-subtle: #F7F4FF;
+  --tasku-surface-hover: #EFEAFF;
+  --tasku-border: #E5E9F2;
+  --tasku-border-strong: #CFD6E6;
+  --tasku-ink: #263248;
+  --tasku-ink-inverse: #FFFFFF;
+  --tasku-muted: #5A667E;
+  --tasku-placeholder: #8A95AA;
+  --tasku-overlay: rgba(38, 50, 72, 0.56);
+
+  --tasku-primary-bg: #7054DF;
+  --tasku-primary-hover: #5D42CB;
+  --tasku-primary-ink: #FFFFFF;
+
+  --tasku-violet: #7054DF;
+  --tasku-lavender: #A88AF7;
+  --tasku-coral: #FF8277;
+  --tasku-teal: #42BFA9;
+  --tasku-amber: #FFC75E;
+  --tasku-sky: #64A5F6;
+
+  --tasku-violet-tint: #F7F4FF;
+  --tasku-violet-border: #D7CCFA;
+  --tasku-violet-fg: #5338C2;
+  --tasku-violet-dot: #7054DF;
+
+  --tasku-coral-tint: #FFF2F0;
+  --tasku-coral-border: #FFC8C2;
+  --tasku-coral-fg: #B83328;
+  --tasku-coral-dot: #FF8277;
+
+  --tasku-teal-tint: #ECF9F6;
+  --tasku-teal-border: #9CE0D3;
+  --tasku-teal-fg: #146F60;
+  --tasku-teal-dot: #42BFA9;
+
+  --tasku-amber-tint: #FFF8E6;
+  --tasku-amber-border: #F5CF7E;
+  --tasku-amber-fg: #855200;
+  --tasku-amber-dot: #E09F1F;
+
+  --tasku-sky-tint: #EFF6FF;
+  --tasku-sky-border: #B3D3FB;
+  --tasku-sky-fg: #1D5CA8;
+  --tasku-sky-dot: #64A5F6;
+
+  --tasku-danger-tint: #FEEDEC;
+  --tasku-danger-border: #F7B6B2;
+  --tasku-danger-fg: #B42318;
+  --tasku-danger-solid: #DC2626;
+  --tasku-danger-solid-hover: #B91C1C;
+  --tasku-danger-dot: #DC2626;
+
+  --tasku-scrollbar: #D5DCEB;
+  --tasku-scrollbar-hover: #B5C0D6;
+  color-scheme: light;
+}
+
+html.dark {
+  --tasku-canvas: #111624;
+  --tasku-surface: #192033;
+  --tasku-surface-elevated: #202940;
+  --tasku-surface-subtle: #222B43;
+  --tasku-surface-hover: #2C3755;
+  --tasku-border: #2C3650;
+  --tasku-border-strong: #3F4C6E;
+  --tasku-ink: #F4F6FB;
+  --tasku-ink-inverse: #111624;
+  --tasku-muted: #A3AFC6;
+  --tasku-placeholder: #73809C;
+  --tasku-overlay: rgba(9, 13, 22, 0.78);
+
+  --tasku-primary-bg: #7F65EA;
+  --tasku-primary-hover: #A88AF7;
+  --tasku-primary-ink: #FFFFFF;
+
+  --tasku-violet-tint: #252246;
+  --tasku-violet-border: #5846A8;
+  --tasku-violet-fg: #C8B7FC;
+  --tasku-violet-dot: #A88AF7;
+
+  --tasku-coral-tint: #392127;
+  --tasku-coral-border: #874744;
+  --tasku-coral-fg: #FFA8A0;
+  --tasku-coral-dot: #FF8277;
+
+  --tasku-teal-tint: #173331;
+  --tasku-teal-border: #317A6D;
+  --tasku-teal-fg: #82E4D2;
+  --tasku-teal-dot: #42BFA9;
+
+  --tasku-amber-tint: #342A18;
+  --tasku-amber-border: #826328;
+  --tasku-amber-fg: #FFD886;
+  --tasku-amber-dot: #FFC75E;
+
+  --tasku-sky-tint: #1A2C44;
+  --tasku-sky-border: #3A679C;
+  --tasku-sky-fg: #9ECBFB;
+  --tasku-sky-dot: #64A5F6;
+
+  --tasku-danger-tint: #3B1E24;
+  --tasku-danger-border: #84393F;
+  --tasku-danger-fg: #FCA5A5;
+  --tasku-danger-solid: #E03E36;
+  --tasku-danger-solid-hover: #C82820;
+  --tasku-danger-dot: #FCA5A5;
+
+  --tasku-scrollbar: #333F5E;
+  --tasku-scrollbar-hover: #4A5A82;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--tasku-canvas);
+    color: var(--tasku-ink);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--tasku-primary-bg);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .tasku-card {
+    background-color: var(--tasku-surface);
+    border: 1px solid var(--tasku-border);
+    border-radius: 1.125rem;
+    transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tasku-card-subtle {
+    background-color: var(--tasku-surface-subtle);
+    border: 1px solid var(--tasku-border);
+    border-radius: 1rem;
+    transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tasku-input {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    background-color: var(--tasku-surface-elevated);
+    border: 1px solid var(--tasku-border);
+    border-radius: 0.75rem;
+    color: var(--tasku-ink);
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  }
+
+  .tasku-input::placeholder {
+    color: var(--tasku-placeholder);
+  }
+
+  .tasku-input:focus {
+    outline: none;
+    border-color: var(--tasku-primary-bg);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tasku-primary-bg) 22%, transparent);
+  }
+
+  html.dark .tasku-input:focus {
+    border-color: var(--tasku-lavender);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tasku-lavender) 28%, transparent);
+  }
+
+  .tasku-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 42px;
+    padding: 0.5rem 1.125rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background-color: var(--tasku-primary-bg);
+    color: var(--tasku-primary-ink);
+    border-radius: 0.75rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 160ms ease, transform 120ms ease, box-shadow 160ms ease, opacity 160ms ease;
+  }
+
+  .tasku-btn-primary:hover:not(:disabled) {
+    background-color: var(--tasku-primary-hover);
+    transform: translateY(-1px);
+  }
+
+  .tasku-btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .tasku-btn-primary:disabled {
+    opacity: 0.6;
+  }
+
+  .tasku-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 42px;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    background-color: var(--tasku-surface-elevated);
+    color: var(--tasku-ink);
+    border: 1px solid var(--tasku-border);
+    border-radius: 0.75rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 120ms ease, opacity 160ms ease;
+  }
+
+  .tasku-btn-secondary:hover:not(:disabled) {
+    background-color: var(--tasku-surface-subtle);
+    border-color: var(--tasku-border-strong);
+  }
+
+  .tasku-btn-secondary:disabled {
+    opacity: 0.6;
+  }
+
+  .tasku-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 42px;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background-color: var(--tasku-danger-solid);
+    color: #FFFFFF;
+    border-radius: 0.75rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 160ms ease, opacity 160ms ease;
+  }
+
+  .tasku-btn-danger:hover:not(:disabled) {
+    background-color: var(--tasku-danger-solid-hover);
+  }
+
+  .tasku-btn-danger:disabled {
+    opacity: 0.6;
+  }
+
+  .tasku-skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--tasku-surface-subtle) 0%,
+      var(--tasku-surface-hover) 50%,
+      var(--tasku-surface-subtle) 100%
+    );
+    background-size: 200% 100%;
+    animation: taskuShimmer 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pipuFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-pipu-float {
+  animation: pipuFloat 3s ease-in-out infinite;
+}
+
+@keyframes taskuShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fadeIn,
+  .animate-pipu-float,
+  .tasku-skeleton {
+    animation: none;
+  }
+
+  .tasku-btn-primary:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Custom subtle scrollbars for Light & Dark containers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tasku-scrollbar);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tasku-scrollbar-hover);
+}

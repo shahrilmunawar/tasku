@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="taskuFavBg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8A72F0" />
+      <stop offset="55%" stop-color="#7054DF" />
+      <stop offset="100%" stop-color="#553CC2" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#taskuFavBg)" />
+  <rect x="4" y="4" width="56" height="56" rx="14" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="2" />
+  <!-- Backpack handle arch -->
+  <path
+    d="M23 15C23 11.69 26.58 9 31 9C35.42 9 39 11.69 39 15"
+    stroke="#FFC75E"
+    stroke-width="3.6"
+    stroke-linecap="round"
+  />
+  <!-- Stylized Backpack-Flap T Monogram -->
+  <path
+    d="M14 20.5C14 17.46 16.46 15 19.5 15H42.5C45.54 15 48 17.46 48 20.5V22.5C48 25.54 45.54 28 42.5 28H36V44.5C36 47.54 33.54 50 30.5 50C27.46 50 25 47.54 25 44.5V28H19.5C16.46 28 14 25.54 14 22.5V20.5Z"
+    fill="#FFFFFF"
+  />
+  <!-- Mint zipper strap + Coral front accent -->
+  <rect x="25" y="34" width="11" height="4.5" rx="2.25" fill="#42BFA9" />
+  <circle cx="41" cy="21.5" r="3" fill="#FF8277" />
+  <!-- Signature "+" badge -->
+  <circle cx="50" cy="14" r="7.5" fill="#42BFA9" stroke="#FFFFFF" stroke-width="2" />
+  <path d="M50 10.6V17.4M46.6 14H53.4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+</svg>
